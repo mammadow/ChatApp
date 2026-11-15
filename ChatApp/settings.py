@@ -20,12 +20,22 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/4.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-u%-4@dl&1b8x(uvg-cnb##ngp-+@cykt9st_d=v!hgosw4-28g'
+SECRET_KEY = os.environ.get(
+    'DJANGO_SECRET_KEY',
+    'django-insecure-dev-only-fallback-set-DJANGO_SECRET_KEY-in-prod',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DJANGO_DEBUG', '') != 'False'
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = [
+    h.strip()
+    for h in os.environ.get(
+        'DJANGO_ALLOWED_HOSTS',
+        '127.0.0.1,localhost,chatapp-production-0003.up.railway.app',
+    ).split(',')
+    if h.strip()
+]
 CSRF_TRUSTED_ORIGINS = [
     'https://chatapp-production-0003.up.railway.app',
     'http://127.0.0.1:8000',

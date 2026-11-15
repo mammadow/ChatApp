@@ -3,4 +3,7 @@ __pycache__/
 *.py[cod]
 *.log
 .pytest_cache/
+*.sqlite3
+db.sqlite3
 db.sqlite3-journal
+.env
